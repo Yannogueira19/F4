@@ -1,0 +1,565 @@
+/* Efeito de rolagem suave para navegação na página */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Adicione esta regra ao seu CSS */
+[id] {
+  scroll-margin-top: 50px;
+}
+/* Estilos gerais para o corpo da página */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* CABEÇALHO COM LOGO E NAVEGAÇÃO */
+header {
+    background-color: #10173A;
+    padding: 3rem; /* Reduzido o padding vertical */
+    display: flex;
+    align-items: center;
+    position: fixed; /* Fixa o header no topo */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    box-sizing: border-box; /* Garante que padding não afete a largura total */
+}
+
+.logo {
+    max-height: 50px;
+}
+
+nav {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 1em;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color:  #00E5FF;
+}
+
+/* Conteúdo principal */
+main {
+    padding-top: 0px; /* Adiciona espaço para o header fixo não sobrepor o conteúdo */
+}
+
+/* Estilo padrão para todas as seções */
+main section {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto; /* Centraliza as seções */
+}
+
+/* Títulos H2 Padrão */
+main section h2 {
+    text-align: center;
+    color: black;
+    margin-bottom: 2.5rem;
+    font-size: 2.2em;
+}
+
+/* =================================
+   ESTILOS DAS NOVAS SEÇÕES
+   ================================= */
+
+/* --- Seção Hero (Início) --- */
+.hero {
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('Imagens/Fundo1.jpg'); /* Adicione uma imagem de fundo aqui */
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 250px;
+    }
+
+.hero-content h1 {
+    font-size: 3em;
+    margin-bottom: 0.5rem;
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    background-color: #10173A;
+    color:white;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.cta-button:hover {
+    background-color: #00E5FF;
+    }
+
+
+/* --- Container de Cards Genérico --- */
+
+/* Parágrafo de introdução da seção */
+.section-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: -2rem auto 3rem auto;
+    font-size: 1.1em;
+    color: #555; /* Um cinza um pouco mais escuro para o texto */
+}
+
+.servico-includes {
+    list-style: none;
+    padding: 0;
+    margin-top: 1.5rem;
+    text-align: left;
+    font-size: 0.95em;
+}
+
+.servico-includes li {
+    margin-bottom: 0.5rem;
+    color: #2C3E50;
+}
+
+/* Cor de destaque para o "check mark" */
+.check-mark {
+    color: #00E5FF; /* Ciano Vibrante */
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.card-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.card {
+    background-color: #fff;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 320px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-sizing: border-box;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.card h3 {
+    margin-top: 0;
+    color: #007BFF;
+}
+
+/* --- Seção Portfólio --- */
+.projeto-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 5px 5px 0 0;
+    margin-bottom: 1rem;
+}
+
+.projeto-card {
+    padding: 0; /* Remove padding para a imagem colar nas bordas */
+    padding-bottom: 20px;
+}
+
+.projeto-card h3, .projeto-card p {
+    padding: 0 20px;
+}
+
+/* --- Seção Como Funciona --- */
+/* O container principal da timeline */
+
+.timeline {
+    position: relative;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 0;
+}
+
+/* A linha vertical central */
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 100%;
+    background-color:#10173A; /* Cinza Gelo, bem suave */
+    border-radius: 4px;
+}
+
+/* Base para cada item da timeline */
+.timeline-item {
+    padding: 20px 40px;
+    position: relative;
+    width: 50%;
+    box-sizing: border-box; /* Garante que o padding não afete a largura */
+}
+
+/* O conteúdo dentro de cada item */
+.timeline-content {
+    padding: 20px 30px;
+    background-color: #FFFFFF;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    position: relative;
+}
+
+.timeline-content h3 {
+    margin-top: 0;
+    font-size: 1.5em;
+    color: #10173A; /* Azul Noite Profundo */
+}
+
+/* O círculo (ponto) na linha do tempo */
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background-color: #FFFFFF;
+    border: 4px solid #00E5FF; /* Ciano Vibrante */
+    border-radius: 50%;
+    top: 30px; /* Alinha o ponto verticalmente */
+    z-index: 1;
+}
+
+/* Posicionamento dos itens da ESQUERDA */
+.timeline-item.left {
+    left: 0;
+}
+
+.timeline-item.left::after {
+    right: -12px; /* Posiciona o ponto sobre a linha central */
+}
+
+/* Posicionamento dos itens da DIREITA */
+.timeline-item.right {
+    left: 50%;
+}
+
+.timeline-item.right::after {
+    left: -12px; /* Posiciona o ponto sobre a linha central */
+}
+
+/* =================================
+   RESPONSIVIDADE para Celulares
+   ================================= */
+@media screen and (max-width: 768px) {
+    /* Move a linha para a esquerda */
+    .timeline::before {
+        left: 20px;
+    }
+
+    /* Faz todos os itens ocuparem 100% da largura e alinha à esquerda */
+    .timeline-item {
+        width: 100%;
+        padding-left: 60px; /* Espaço para a linha e o ponto */
+        padding-right: 15px;
+    }
+
+    .timeline-item.right {
+        left: 0; /* Reseta o posicionamento do item da direita */
+    }
+
+    /* Move todos os pontos para a linha da esquerda */
+    .timeline-item.left::after,
+    .timeline-item.right::after {
+        left: 10px;
+    }
+}
+
+/* --- Seção Planos --- */
+.plano-card {
+    border-top: 5px solid #007BFF;
+}
+.plano-card.destaque {
+    border-top-color: #ffc107;
+    transform: scale(1.05);
+}
+.plano-card .preco {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #333;
+    margin: 1rem 0;
+}
+.plano-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0;
+    text-align: left;
+}
+.plano-card ul li {
+    margin-bottom: 10px;
+}
+
+/* --- Seção Contato --- */
+.contact-form {
+    max-width: 600px;
+    margin: 1rem auto 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+#contato p {
+    text-align: center;
+}
+.contact-form input, .contact-form textarea {
+    width: 100%;
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+
+/* =================================
+   ESTILOS PARA A NOVA SEÇÃO 'SOBRE NÓS'
+   ================================= */
+
+#sobre {
+    /* Garante que a seção tenha um fundo claro se o do body mudar */
+    background-color: #FFFFFF; 
+}
+
+/* O container principal que divide em duas colunas */
+.sobre-container {
+    display: flex;
+    align-items: center; /* Alinha verticalmente o texto e a imagem */
+    gap: 50px; /* Espaço entre o texto e a imagem */
+    flex-wrap: wrap; /* Faz a imagem ir para baixo do texto em telas menores */
+}
+
+/* Coluna do texto */
+.sobre-texto {
+    flex: 1.2; /* Faz a coluna de texto ser um pouco maior que a da imagem */
+    min-width: 320px;
+}
+
+.sobre-texto h3 {
+    color: #10173A; /* Azul Noite Profundo */
+    font-size: 2em;
+    margin-top: 0;
+}
+
+.sobre-texto p {
+    color: #2C3E50; /* Grafite */
+    line-height: 1.8;
+}
+
+/* Container das métricas */
+.sobre-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 2.5rem;
+}
+
+.stat-numero {
+    display: block;
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #00E5FF; /* Ciano Vibrante */
+    line-height: 1;
+}
+
+.stat-descricao {
+    display: block;
+    font-size: 1em;
+    color: #2C3E50; /* Grafite */
+    margin-top: 8px;
+}
+
+/* Coluna da imagem */
+.sobre-imagem-container {
+    flex: 1; /* A imagem ocupa um espaço um pouco menor */
+    min-width: 320px;
+    position: relative; /* Essencial para posicionar o selo */
+}
+
+.sobre-imagem-container img {
+    width: 100%;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* O selo/badge sobre a imagem */
+.imagem-badge {
+    position: absolute;
+    bottom: 25px;
+    /* O valor negativo faz ele "vazar" para fora da imagem */
+    right: -25px; 
+    background-color: #007BFF; /* Usando o azul do botão para consistência */
+    color: #FFFFFF;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+    font-size: 0.9em;
+}
+
+.imagem-badge strong {
+    display: block;
+    font-size: 1.1em;
+    margin-bottom: 4px;
+}
+
+
+/* Ajuste do selo para telas menores para não ficar cortado */
+@media screen and (max-width: 768px) {
+    .imagem-badge {
+        right: 15px;
+        bottom: 15px;
+    }
+}
+
+#sobre {
+    /* Esta linha remove o limite de largura máxima da seção */
+    max-width: none;
+
+    /* Opcional, mas recomendado: Aumentar o espaçamento lateral
+       para que o conteúdo não cole nas bordas da tela. */
+    padding-left: 8%;
+    padding-right: 8%;
+}
+
+
+/* Seção da equipe */
+.equipe {
+    /* Usando a cor de fundo padrão para criar contraste com outras seções */
+    background-color: #F4F4F4;
+    padding-top: 60px;
+    padding-bottom: 60px;
+}
+
+/* Container dos cards da equipe */
+.membros-container {
+    display: grid;
+    /* Cria uma grade responsiva: no mínimo 250px, no máximo 4 colunas iguais */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px; /* Espaçamento entre os cards */
+    max-width: 1200px; /* Limita a largura do container */
+    margin: 0 auto; /* Centraliza o container */
+}
+
+/* Estilo individual de cada card */
+.membro-card {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.membro-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+}
+
+/* Foto do membro */
+.membro-foto {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%; /* Foto redonda */
+    object-fit: cover; /* Garante que a foto não distorça */
+    margin-bottom: 1.5rem;
+    border: 5px solid #FFFFFF;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* Nome do membro */
+.membro-nome {
+    font-size: 1.4em;
+    color: #10173A; /* Azul Noite Profundo */
+    margin: 0;
+}
+
+/* Cargo do membro */
+.membro-cargo {
+    font-size: 0.9em;
+    color: #00E5FF; /* Ciano Vibrante */
+    font-weight: bold;
+    margin: 5px 0 15px 0;
+}
+
+/* Bio do membro */
+.membro-bio {
+    font-size: 0.95em;
+    color: #2C3E50; /* Grafite */
+    line-height: 1.6;
+}
+/* Rodapé */
+footer {
+    background-color: #10173A; /* Azul Noite Profundo, igual ao header */
+    color: #F0F4F8; /* Branco Neve */
+    padding: 50px 20px 30px 20px;
+    text-align: center;
+}
+
+.footer-logo {
+    max-height: 50px;
+    margin-bottom: 1.5rem;
+}
+
+.footer-social {
+    margin-bottom: 2rem;
+}
+
+/* Estilo para cada ícone social */
+.footer-social a {
+    color: #F0F4F8; /* Cor do ícone */
+    font-size: 1.8em; /* Tamanho do ícone */
+    margin: 0 15px; /* Espaçamento entre os ícones */
+    display: inline-block; /* Necessário para o efeito de 'transform' */
+    transition: color 0.3s, transform 0.3s;
+}
+
+/* Efeito ao passar o mouse sobre o ícone */
+.footer-social a:hover {
+    color: #00E5FF; /* Ciano Vibrante */
+    transform: translateY(-5px); /* Efeito de "saltar" */
+}
+
+/* Linha divisória customizada */
+.footer-divider {
+    border: none;
+    height: 1px;
+    width: 80%;
+    max-width: 500px;
+    background-color: #2C3E50; /* Grafite, uma linha escura sutil */
+    margin: 0 auto 25px auto;
+}
+
+.footer-copyright p {
+    margin: 0;
+    font-size: 0.9em;
+    opacity: 0.7; /* Deixa o texto um pouco mais sutil */
+}
